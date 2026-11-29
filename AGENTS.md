@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Keep the user-facing feature catalog centralized in `src/lib/tabs.ts`, with auxiliary pages such as Settings outside it, so Home and feature navigation stay aligned.

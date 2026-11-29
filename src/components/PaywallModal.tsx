@@ -3,11 +3,9 @@ import { usePremium, PREMIUM_PRICE_USD, PREMIUM_PRICE_NGN } from "@/lib/premium"
 import { naira } from "@/lib/storage";
 
 const PERKS = [
-  "Unlock all 16 tabs (Baby Care, Family Locator, Cycle, Wallet & more)",
-  "Export health reports to PDF",
-  "Ad-free experience",
-  "Unlimited AI Health Chat history",
-  "Priority emergency alerts to 3 contacts",
+  "Baby Care",
+  "Family Locator",
+  "Mental Wellness",
 ];
 
 export function PaywallModal() {
@@ -32,7 +30,7 @@ export function PaywallModal() {
 
         <h2 className="mt-3 text-xl font-semibold">{paywallReason}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          WakaSafe Premium keeps your whole family covered — health, safety and money in one app.
+          Unlock more WakaSafe tools for your family.
         </p>
 
         <ul className="mt-4 space-y-2">

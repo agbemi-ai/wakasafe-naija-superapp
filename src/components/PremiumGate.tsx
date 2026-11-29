@@ -23,7 +23,7 @@ export function PremiumGate({
         </div>
         <h2 className="mt-4 text-lg font-semibold">{feature} is a Premium feature</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Unlock all 16 tabs, PDF export and an ad-free WakaSafe for $3/month.
+          Unlock Baby Care, Family Locator and Mental Wellness for $3/month.
         </p>
         <button
           onClick={() => openPaywall(`Unlock ${feature}`)}

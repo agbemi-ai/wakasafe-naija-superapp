@@ -17,6 +17,8 @@ export const Route = createFileRoute("/settings")({
       },
       { property: "og:title", content: "Settings | WakaSafe AI" },
       { property: "og:description", content: "Notifications, language, privacy and subscription controls." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsPage,
@@ -44,7 +46,7 @@ function SettingsPage() {
               {isPremium ? "WakaSafe Premium — active" : "Free plan"}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              {isPremium ? "All 16 features unlocked · $3/month" : "Unlock all premium tabs for $3/month"}
+              {isPremium ? "Premium tools unlocked · $3/month" : "Unlock Baby Care, Family Locator & Mental Wellness · $3/month"}
             </p>
           </div>
         </div>

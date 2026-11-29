@@ -1,35 +1,18 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Crown, LayoutGrid } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import type { ReactNode } from "react";
 import { TABS } from "@/lib/tabs";
-import { usePremium } from "@/lib/premium";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  TABS[0], // home
-  TABS[1], // health
-  TABS[5], // hospitals
-  TABS[14], // profile
-];
+const NAV_PATHS = ["/", "/family", "/hospitals", "/profile"];
+const NAV = TABS.filter((tab) => NAV_PATHS.includes(tab.to));
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { isPremium, openPaywall } = usePremium();
 
   return (
     <div className="app-shell min-h-screen bg-background pb-24">
       {children}
-
-      {!isPremium ? (
-        <button
-          type="button"
-          onClick={() => openPaywall("Upgrade to WakaSafe Premium")}
-          className="fixed bottom-24 left-1/2 z-30 flex w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-premium px-4 py-2.5 text-xs font-semibold text-premium-foreground shadow-[var(--shadow-card)]"
-        >
-          <Crown className="h-4 w-4" />
-          Go Premium — $3/month · unlock all 16 tabs
-        </button>
-      ) : null}
 
       <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-[30rem] -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur">
         <div className="grid grid-cols-5 items-end px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
@@ -41,6 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             to="/sos"
             className="flex flex-col items-center gap-1"
             aria-label="SOS Emergency"
+            aria-current={pathname === "/sos" ? "page" : undefined}
           >
             <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-destructive text-base font-bold text-destructive-foreground shadow-[var(--shadow-float)]">
               SOS
