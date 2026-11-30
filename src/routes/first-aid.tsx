@@ -15,6 +15,8 @@ export const Route = createFileRoute("/first-aid")({
       },
       { property: "og:title", content: "First Aid Guide | WakaSafe AI" },
       { property: "og:description", content: "Offline step-by-step first aid for Nigerian emergencies." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FirstAidPage,

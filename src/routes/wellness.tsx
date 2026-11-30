@@ -18,6 +18,8 @@ export const Route = createFileRoute("/wellness")({
       },
       { property: "og:title", content: "Mental Wellness | WakaSafe AI" },
       { property: "og:description", content: "Mood tracking, breathing exercises and helplines." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

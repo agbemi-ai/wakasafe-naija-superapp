@@ -18,6 +18,8 @@ export const Route = createFileRoute("/family")({
       },
       { property: "og:title", content: "Family Locator | WakaSafe AI" },
       { property: "og:description", content: "Live family location sharing and I'm Safe check-in." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

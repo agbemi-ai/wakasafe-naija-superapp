@@ -20,6 +20,7 @@ import { Route as HealthRouteImport } from './routes/health'
 import { Route as HospitalsRouteImport } from './routes/hospitals'
 import { Route as InsuranceRouteImport } from './routes/insurance'
 import { Route as MoreRouteImport } from './routes/more'
+import { Route as NafdacVerifyRouteImport } from './routes/nafdac-verify'
 import { Route as PeriodRouteImport } from './routes/period'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -82,6 +83,11 @@ const MoreRoute = MoreRouteImport.update({
   path: '/more',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NafdacVerifyRoute = NafdacVerifyRouteImport.update({
+  id: '/nafdac-verify',
+  path: '/nafdac-verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PeriodRoute = PeriodRouteImport.update({
   id: '/period',
   path: '/period',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/hospitals': typeof HospitalsRoute
   '/insurance': typeof InsuranceRoute
   '/more': typeof MoreRoute
+  '/nafdac-verify': typeof NafdacVerifyRoute
   '/period': typeof PeriodRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/hospitals': typeof HospitalsRoute
   '/insurance': typeof InsuranceRoute
   '/more': typeof MoreRoute
+  '/nafdac-verify': typeof NafdacVerifyRoute
   '/period': typeof PeriodRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/hospitals': typeof HospitalsRoute
   '/insurance': typeof InsuranceRoute
   '/more': typeof MoreRoute
+  '/nafdac-verify': typeof NafdacVerifyRoute
   '/period': typeof PeriodRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/hospitals'
     | '/insurance'
     | '/more'
+    | '/nafdac-verify'
     | '/period'
     | '/profile'
     | '/settings'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/hospitals'
     | '/insurance'
     | '/more'
+    | '/nafdac-verify'
     | '/period'
     | '/profile'
     | '/settings'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/hospitals'
     | '/insurance'
     | '/more'
+    | '/nafdac-verify'
     | '/period'
     | '/profile'
     | '/settings'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   HospitalsRoute: typeof HospitalsRoute
   InsuranceRoute: typeof InsuranceRoute
   MoreRoute: typeof MoreRoute
+  NafdacVerifyRoute: typeof NafdacVerifyRoute
   PeriodRoute: typeof PeriodRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nafdac-verify': {
+      id: '/nafdac-verify'
+      path: '/nafdac-verify'
+      fullPath: '/nafdac-verify'
+      preLoaderRoute: typeof NafdacVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/period': {
       id: '/period'
       path: '/period'
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   HospitalsRoute: HospitalsRoute,
   InsuranceRoute: InsuranceRoute,
   MoreRoute: MoreRoute,
+  NafdacVerifyRoute: NafdacVerifyRoute,
   PeriodRoute: PeriodRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,

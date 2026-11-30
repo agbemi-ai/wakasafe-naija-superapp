@@ -15,6 +15,8 @@ export const Route = createFileRoute("/hospitals")({
       },
       { property: "og:title", content: "Hospital Finder | WakaSafe AI" },
       { property: "og:description", content: "Nearby hospitals, clinics and 24/7 pharmacies in Nigeria." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HospitalsPage,

@@ -31,6 +31,8 @@ export const Route = createFileRoute("/baby")({
         property: "og:description",
         content: "Growth charts, NPI vaccine schedule, milestones and feed logs.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

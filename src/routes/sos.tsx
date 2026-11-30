@@ -18,6 +18,8 @@ export const Route = createFileRoute("/sos")({
       },
       { property: "og:title", content: "SOS Emergency | WakaSafe AI" },
       { property: "og:description", content: "Call 112/199, alert contacts and trigger a fake call." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SosPage,

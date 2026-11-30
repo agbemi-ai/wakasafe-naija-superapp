@@ -17,6 +17,8 @@ export const Route = createFileRoute("/profile")({
       },
       { property: "og:title", content: "Medical Profile | WakaSafe AI" },
       { property: "og:description", content: "Your medical ID and emergency contacts in one place." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProfilePage,
