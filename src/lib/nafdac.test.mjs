@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classifyNafdacRecord,
   parseNafdacInput,
-  type NafdacRegistrationRecord,
-} from "./nafdac";
+} from "./nafdac.ts";
 
 describe("NAFDAC product verification", () => {
   it("parses the combined product name and registration number example", () => {
@@ -18,7 +17,7 @@ describe("NAFDAC product verification", () => {
     expect(input).not.toBeNull();
     if (!input) return;
 
-    const record: NafdacRegistrationRecord = {
+    const record = {
       productName: "Paracetamol",
       registrationNumber: "A4-1234",
       manufacturer: "Example Manufacturer",
@@ -36,7 +35,7 @@ describe("NAFDAC product verification", () => {
     expect(input).not.toBeNull();
     if (!input) return;
 
-    const record: NafdacRegistrationRecord = {
+    const record = {
       productName: "Paracetamol",
       registrationNumber: "A4-1234",
       manufacturer: "Example Manufacturer",
